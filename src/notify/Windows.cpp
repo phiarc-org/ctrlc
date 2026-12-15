@@ -11,7 +11,18 @@
 
 namespace Notify
 {
-    bool Common(const std::string& message) {}
-    bool Ready() {}
-    bool Status(const std::string& message) {}
+    bool Common(const std::string& message)
+    {
+        return true;
+    }
+
+    bool Ready()
+    {
+        return true;
+    }
+
+    bool Status(const std::string& message)
+    {
+        return true;
+    }
 }
