@@ -1,18 +1,18 @@
 // =======================================================================
 // Copyright (c) 2026 PhiARC
 // Licensed under the Apache 2.0.
-// https://github.com/phi-amateur-radio-community/CtrlC
+// https://github.com/phiarc-org/CtrlC
 // =======================================================================
-// Path /src/Windows.cpp
-// For Windows.
+// Path /src/exit/Windows.cpp
+// Exit for Windows.
 
 
-#include <ctrlc/CtrlC.hpp>
+#include <ctrlc/Exit.hpp>
 
 #include <windows.h>
 #include <stdexcept>
 
-namespace CtrlC
+namespace Exit
 {
     namespace
     {

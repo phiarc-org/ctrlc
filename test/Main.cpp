@@ -10,13 +10,13 @@
 #include <iostream>
 #include <thread>
 
-#include <ctrlc//CtrlC.hpp>
+#include <ctrlc/Exit.hpp>
 
 int main(const int argc, char* argv[])
 {
-    CtrlC::Init();
+    Exit::Init();
     std::cout << "Waiting" << std::endl;
-    CtrlC::Wait();
+    Exit::Wait();
     std::cout << "Wait 1s" << std::endl;
     std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     std::cout << "Done" << std::endl;

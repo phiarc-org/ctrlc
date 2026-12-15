@@ -8,5 +8,5 @@ target_include_directories(Tester
 
 target_link_libraries(Tester
     PRIVATE
-        PhiARC::CtrlC
+        CtrlC::Exit
 )

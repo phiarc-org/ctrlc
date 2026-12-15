@@ -1,20 +1,20 @@
 // =======================================================================
 // Copyright (c) 2026 PhiARC
 // Licensed under the Apache 2.0.
-// https://github.com/phi-amateur-radio-community/CtrlC
+// https://github.com/phiarc-org/CtrlC
 // =======================================================================
-// Path /src/Posix.cpp
-// For Unix.
+// Path /src/exit/Posix.cpp
+// Exit for Unix.
 
 
-#include <ctrlc/CtrlC.hpp>
+#include <ctrlc/Exit.hpp>
 
 #include <csignal>
 #include <stdexcept>
 
 #include <pthread.h>
 
-namespace CtrlC
+namespace Exit
 {
     namespace
     {
