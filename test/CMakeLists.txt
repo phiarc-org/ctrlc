@@ -9,4 +9,5 @@ target_include_directories(Tester
 target_link_libraries(Tester
     PRIVATE
         CtrlC::Exit
+        CtrlC::Notify
 )

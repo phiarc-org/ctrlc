@@ -11,14 +11,20 @@
 #include <thread>
 
 #include <ctrlc/Exit.hpp>
+#include <ctrlc/Notify.hpp>
 
 int main(const int argc, char* argv[])
 {
-    Exit::Init();
-    std::cout << "Waiting" << std::endl;
-    Exit::Wait();
-    std::cout << "Wait 1s" << std::endl;
-    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
-    std::cout << "Done" << std::endl;
+    {
+        Notify::Notify("Test Status Message");
+    }
+    {
+        Exit::Init();
+        std::cout << "Waiting" << std::endl;
+        Exit::Wait();
+        std::cout << "Wait 1s" << std::endl;
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+        std::cout << "Done" << std::endl;
+    }
     return 0;
 }

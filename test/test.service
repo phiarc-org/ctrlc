@@ -1,0 +1,9 @@
+# /etc/systemd/system/test.service
+
+[Unit]
+Description=Systemd Test
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/tmp/test
