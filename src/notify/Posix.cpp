@@ -9,7 +9,7 @@
 
 #include <ctrlc/Notify.hpp>
 
-#include <systemd/sd_daemon.h>
+#include <systemd/sd-daemon.h>
 
 namespace Notify
 {
