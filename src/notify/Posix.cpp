@@ -7,14 +7,25 @@
 // Notify for Unix.
 
 
+#include <format>
 #include <ctrlc/Notify.hpp>
 
 #include <systemd/sd-daemon.h>
 
 namespace Notify
 {
-    void NotifyStatus(const std::string& message)
+    bool Common(const std::string& message)
     {
-        sd_notify(0, message.c_str());
+        return sd_notify(0, "STATUS=%s", message.c_str()) > 0;
+    }
+
+    bool Ready()
+    {
+        return Common("READY=1");
+    }
+
+    bool Status(const std::string& message)
+    {
+        return Common(std::string("STATUS=") + message);
     }
 }

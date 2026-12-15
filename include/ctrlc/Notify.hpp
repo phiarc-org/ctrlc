@@ -12,5 +12,7 @@
 
 namespace Notify
 {
-    void NotifyStatus(const std::string& message);
+    bool Common(const std::string& message);
+    bool Ready();
+    bool Status(const std::string& message);
 }
