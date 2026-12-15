@@ -12,7 +12,7 @@ elseif (UNIX)
 
     find_library(SYSTEMD_LIBRARY systemd REQUIRED)
 
-    add_library(Notify STATIC Posix.cpp)
+    target_sources(Notify PRIVATE Posix.cpp)
 
     target_include_directories(Notify PRIVATE
             ${SYSTEMD_INCLUDE_DIR}
