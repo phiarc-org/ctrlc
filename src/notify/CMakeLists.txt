@@ -5,14 +5,16 @@ add_library(CtrlC::Notify ALIAS Notify)
 
 target_compile_features(Notify PUBLIC cxx_std_23)
 
-if (UNIX)
+if (WIN32)
+    target_sources(Notify PRIVATE Windows.cpp)
+elseif (UNIX)
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(SYSTEMD REQUIRED IMPORTED_TARGET libsystemd)
 
     target_sources(Notify PRIVATE Posix.cpp)
     target_link_libraries(Notify PRIVATE PkgConfig::SYSTEMD)
 else ()
-    message("Unsupported platform")
+    message(FATAL_ERROR "Unsupported platform")
 endif ()
 
 target_include_directories(Notify
