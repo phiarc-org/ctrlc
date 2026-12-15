@@ -8,11 +8,19 @@ target_compile_features(Notify PUBLIC cxx_std_23)
 if (WIN32)
     target_sources(Notify PRIVATE Windows.cpp)
 elseif (UNIX)
-    find_package(PkgConfig REQUIRED)
-    pkg_check_modules(SYSTEMD REQUIRED IMPORTED_TARGET libsystemd)
+    find_path(SYSTEMD_INCLUDE_DIR systemd/sd-daemon.h REQUIRED)
 
-    target_sources(Notify PRIVATE Posix.cpp)
-    target_link_libraries(Notify PRIVATE PkgConfig::SYSTEMD)
+    find_library(SYSTEMD_LIBRARY systemd REQUIRED)
+
+    add_library(Notify STATIC Posix.cpp)
+
+    target_include_directories(Notify PRIVATE
+            ${SYSTEMD_INCLUDE_DIR}
+    )
+
+    target_link_libraries(Notify PRIVATE
+            ${SYSTEMD_LIBRARY}
+    )
 else ()
     message(FATAL_ERROR "Unsupported platform")
 endif ()
