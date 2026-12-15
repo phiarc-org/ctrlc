@@ -13,7 +13,7 @@
 
 namespace Notify
 {
-    void Notify(const std::string& message)
+    void NotifyStatus(const std::string& message)
     {
         sd_notify(0, message.c_str());
     }

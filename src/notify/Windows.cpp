@@ -11,5 +11,5 @@
 
 namespace Notify
 {
-    void Notify(const std::string& message) {}
+    void NotifyStatus(const std::string& message) {}
 }

@@ -16,7 +16,7 @@
 int main(const int argc, char* argv[])
 {
     {
-        Notify::Notify("Test Status Message");
+        Notify::NotifyStatus("Test Status Message");
     }
     {
         Exit::Init();
