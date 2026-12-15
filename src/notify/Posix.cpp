@@ -16,7 +16,7 @@ namespace Notify
 {
     bool Common(const std::string& message)
     {
-        return sd_notify(0, "STATUS=%s", message.c_str()) > 0;
+        return sd_notify(0, message.c_str()) > 0;
     }
 
     bool Ready()
